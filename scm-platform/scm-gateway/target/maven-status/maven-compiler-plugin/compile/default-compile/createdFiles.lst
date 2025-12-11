@@ -1,0 +1,2 @@
+com\scm\gateway\GatewayApplication.class
+com\scm\gateway\filters\AuthFilter.class

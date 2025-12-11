@@ -1,0 +1,5 @@
+com\scm\common\constant\SystemConstant.class
+com\scm\common\exception\GlobalExceptionHandler.class
+com\scm\common\exception\BusinessException.class
+com\scm\common\result\R.class
+com\scm\common\utils\JwtUtils.class

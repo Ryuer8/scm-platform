@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Thu Dec 11 08:07:02 CST 2025:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.14.2.0 - (1828579): instance a816c00e-019b-0abb-8ca3-00000883d230 
+on database directory C:\Nacos\nacos\data\derby-data with class loader org.springframework.boot.loader.LaunchedURLClassLoader@f2a0b8e 
+Loaded from jar:file:/C:/Nacos/nacos/target/nacos-server.jar!/BOOT-INF/lib/derby-10.14.2.0.jar!/
+java.vendor=Oracle Corporation
+java.runtime.version=17.0.17+8-LTS-360
+user.dir=C:\Users\23271\Documents\trae_projects\project1210\scm-platform\scm-user-service
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

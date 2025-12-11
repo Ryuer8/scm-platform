@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.scm.purchase.mapper.PurchaseInboundMapper">
+    
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.scm.purchase.entity.PurchaseInbound">
+        <id column="id" property="id" />
+        <result column="tenant_id" property="tenantId" />
+        <result column="inbound_no" property="inboundNo" />
+        <result column="order_id" property="orderId" />
+        <result column="order_item_id" property="orderItemId" />
+        <result column="warehouse_id" property="warehouseId" />
+        <result column="inbound_quantity" property="inboundQuantity" />
+        <result column="inbound_unit_price" property="inboundUnitPrice" />
+        <result column="inbound_time" property="inboundTime" />
+        <result column="operator" property="operator" />
+        <result column="remark" property="remark" />
+        <result column="create_time" property="createTime" />
+    </resultMap>
+    
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, tenant_id, inbound_no, order_id, order_item_id, warehouse_id, inbound_quantity, 
+        inbound_unit_price, inbound_time, operator, remark, create_time
+    </sql>
+    
+</mapper>

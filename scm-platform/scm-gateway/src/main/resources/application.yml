@@ -1,0 +1,76 @@
+server:
+  port: 80
+
+spring:
+  application:
+    name: scm-gateway
+  main:
+    # 设置为reactive模式
+    web-application-type: reactive
+  cloud:
+    # Nacos服务发现配置
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+      # 禁用配置检查
+      config:
+        import-check:
+          enabled: false
+    # Gateway配置
+    gateway:
+      # 路由规则
+      routes:
+        # 用户服务路由
+        - id: scm-user-service
+          uri: lb://scm-user-service
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        # 库存服务路由
+        - id: scm-inventory-service
+          uri: lb://scm-inventory-service
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - StripPrefix=1
+        # 订单服务路由
+        - id: scm-order-service
+          uri: lb://scm-order-service
+          predicates:
+            - Path=/api/order/**
+          filters:
+            - StripPrefix=1
+        # 支付服务路由
+        - id: scm-pay-service
+          uri: lb://scm-pay-service
+          predicates:
+            - Path=/api/pay/**
+          filters:
+            - StripPrefix=1
+        # 商品服务路由
+        - id: scm-product-service
+          uri: lb://scm-product-service
+          predicates:
+            - Path=/api/product/**
+          filters:
+            - StripPrefix=1
+      # 全局过滤器配置
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      # CORS配置
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: '*'
+            allowedMethods: '*'
+            allowedHeaders: '*'
+            allowCredentials: true
+
+# 日志配置
+logging:
+  level:
+    org.springframework.cloud.gateway: debug
+    org.springframework.http.server.reactive: debug
+    org.springframework.web.reactive: debug
+    reactor.ipc.netty: debug
